@@ -1,0 +1,535 @@
+@charset "utf-8";
+:root {
+  /* 落ち着いた高級感を演出する配色 */
+  --gray: #f8f6f3; /* 背景色をより温かみのある明るい色に */
+  --green: #3a6048; /* より深みのあるグリーン */
+  --brown: #402921; /* より深みのある茶色 */
+  --gray2: #bdb2a7; /* 少し暖かみのあるグレー */
+  --osirase: #8c7b70; /* お知らせ背景をより落ち着いた色に */
+  --gold: #b69759; /* より上品なゴールド */
+}
+/* リセットCSS */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic",
+    "Meiryo", sans-serif;
+  line-height: 1.8;
+  color: #333;
+  background-color: #fafafa;
+}
+/* ヘッダー */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background-color: #646362;
+}
+h1 img {
+  width: 60px;
+  height: auto;
+  display: block;
+}
+nav ul {
+  display: flex;
+  gap: 30px;
+  font-size: 16px;
+}
+
+nav ul li a {
+  /* text-decoration: none; */
+  color: var(--gold);
+  font-weight: bold;
+}
+/* デスクトップナビゲーション */
+@media (width >= 768px) {
+  header {
+    height: 120px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 50px;
+  }
+
+  header h1 {
+    width: 100px;
+  }
+
+  header img {
+    width: 100%;
+  }
+}
+/* ヘッダー終わり */
+
+/* キービジュアル */
+.keyvisual {
+  position: relative;
+  width: 100%;
+  height: 450px; /* 高さ調整 */
+  overflow: hidden;
+}
+
+.keyvisual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.keyvisual-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.keyvisual-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 3rem;
+  font-weight: bold;
+  z-index: 2;
+  text-align: center;
+  letter-spacing: 0.5em;
+}
+
+/* コンテナ */
+#blog_area {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* メインレイアウト */
+.inner.cf {
+  display: grid;
+  grid-template-columns: 4fr 1.5fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* メインコンテンツ */
+#blog_cont {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* ブログ記事ボックス */
+.blog_box {
+  border-bottom: 1px solid #ccc;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.blog_box:last-child {
+  border-bottom: none;
+}
+
+.blog_box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* ブログエントリーヘッダー */
+.blog_entry {
+  padding: 25px 30px 20px;
+  background: linear-gradient(135deg, #fff 0%, #f9f9f9 100%);
+}
+
+.blog_entry h2 {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.blog_entry h2 a {
+  color: #333;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  display: block;
+}
+
+.blog_entry h2 a:hover {
+  color: var(--brown);
+}
+
+.day_entry {
+  display: inline-block;
+  font-size: 18px;
+  letter-spacing: 1px;
+  margin-right: 10px;
+}
+
+.cat_entry {
+  display: inline-block;
+  padding: 0;
+}
+
+.cat_entry a {
+  display: inline-block;
+  font-size: 15px;
+  font-weight: normal;
+  padding: 3px 10px;
+  margin: 0 10px 5px 0;
+  line-height: 1;
+  background-color: #aaaaaa;
+}
+
+.cat_entry a:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(139, 69, 19, 0.3);
+}
+
+/* ブログテキスト */
+.blog_text {
+  padding: 0 30px 30px;
+  /* display: flex; */
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.thum1.imgwrap {
+  width: auto;
+  height: 460px;
+  max-width: 100%;
+  display: block;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.thum1 img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.blog_text p {
+  flex: 1;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+.more a {
+  color: #5d3c30;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 10px 20px;
+  border: 2px solid #5d3c30;
+  border-radius: 25px;
+  display: inline-block;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.more a:hover {
+  background: #5d3c30;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px #5d3c30;
+}
+
+/* ページネーション */
+.wp-pagenavi {
+  text-align: center;
+  padding: 30px;
+  background: #fff;
+  border-radius: 0 0 12px 12px;
+}
+
+.wp-pagenavi .current,
+.wp-pagenavi a {
+  display: inline-block;
+  padding: 12px 18px;
+  margin: 0 5px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.wp-pagenavi .current {
+  background: linear-gradient(135deg, #5d3c30);
+  color: #fff;
+}
+
+.wp-pagenavi a {
+  background: #5d3c30;
+  color: #fff;
+  border: 1px solid #ddd;
+}
+
+.wp-pagenavi a:hover {
+  background: #8b4513;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(139, 69, 19, 0.3);
+}
+
+/* サイドバー */
+#side_bar {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.widget {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
+}
+
+.widget-title {
+  background: linear-gradient(135deg, #5d3c30);
+  color: #fff;
+  padding: 20px;
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  position: relative;
+}
+
+.widget-title::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid #5d3c30;
+}
+
+/* カテゴリーウィジェット */
+.widget_categories ul {
+  list-style: none;
+  padding: 20px 0;
+}
+
+.widget_categories li {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.widget_categories li:last-child {
+  border-bottom: none;
+}
+
+.widget_categories a {
+  display: block;
+  padding: 15px 25px;
+  color: #555;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.widget_categories a:hover,
+.widget_categories .current-cat a {
+  background: linear-gradient(135deg, #f9f9f9, #f5f5f5);
+  color: var(--brown);
+  padding-left: 35px;
+}
+
+.widget_categories a:hover::before,
+.widget_categories .current-cat a::before {
+  content: "▶";
+  position: absolute;
+  left: 15px;
+  color: var(--brown);
+}
+
+/* 検索ウィジェット */
+.widget_search {
+  padding: 25px;
+}
+
+#searchform2 {
+  position: relative;
+  display: flex;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+#keywords2 {
+  flex: 1;
+  padding: 15px 20px;
+  border: none;
+  outline: none;
+  font-size: 0.95rem;
+  background: #f9f9f9;
+}
+
+#searchBtn2 {
+  width: 50px;
+  background: linear-gradient(135deg, #5d3c30);
+  border: none;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.3s ease;
+}
+
+#searchBtn2::before {
+  content: "🔍";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.2rem;
+}
+
+#searchBtn2:hover {
+  background: linear-gradient(135deg, var(--brown));
+}
+
+/* 画像ウィジェット */
+.widget_media_image {
+  padding: 0;
+}
+
+.widget_media_image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+/* レスポンシブデザイン */
+@media (max-width: 768px) {
+  #blog_area {
+    padding: 20px 15px;
+  }
+
+  /* #blog_area > h2 {
+    font-size: 2rem;
+  } */
+
+  .inner.cf {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .blog_text {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .thum1.imgwrap {
+    align-self: center;
+    width: 200px;
+    height: 200px;
+  }
+
+  .blog_entry {
+    padding: 20px;
+  }
+
+  .blog_text {
+    padding: 0 20px 25px;
+  }
+
+  .breadcrumbs {
+    padding: 12px 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  /* #blog_area > h2 {
+    font-size: 1.6rem;
+  } */
+
+  .blog_entry h2 {
+    font-size: 1.2rem;
+  }
+
+  .thum1.imgwrap {
+    width: 150px;
+    height: 150px;
+  }
+
+  .blog_entry {
+    padding: 15px;
+  }
+
+  .blog_text {
+    padding: 0 15px 20px;
+  }
+}
+
+/* アニメーション */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.blog_box {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.blog_box:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.blog_box:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.blog_box:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.blog_box:nth-child(4) {
+  animation-delay: 0.4s;
+}
+.blog_box:nth-child(5) {
+  animation-delay: 0.5s;
+}
+
+/* ユーティリティクラス */
+.cf::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.is-center {
+  text-align: center;
+}
+
+.mt-2l {
+  margin-top: 2rem;
+}
+
+/* フッター */
+footer {
+  background: #646362;
+  color: #fff;
+  padding: 40px 0;
+  margin-top: 60px;
+}
+
+.copyright {
+  text-align: center;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
